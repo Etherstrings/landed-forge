@@ -30,6 +30,7 @@ function Settings() {
   const [src, setSrc] = useState(EMPTY);
   const [msg, setMsg] = useState(null);
   const [test, setTest] = useState({ id: null, item: 'SYX-COVE', date: '', result: null });
+  const [demo, setDemo] = useState({ projectKey: '', busy: false, result: null });
 
   const load = async () => {
     setS(await invoke('settings:load'));
@@ -60,6 +61,40 @@ function Settings() {
           <Text>{msg}</Text>
         </SectionMessage>
       ) : null}
+
+      <Card>
+        <Stack space="space.150">
+          <Heading size="small">Try it in 2 minutes: demo pricing tickets</Heading>
+          <Text>
+            Creates six realistic pricing-request tickets in a project you choose and plays them into real states using the sandbox pricing system:
+            one landed, one stuck on the app channel cache, one blocked by a contracted rate, one that drifted after the overnight rate load, one
+            colliding with another change, and one raw request for the Rate Desk Analyst agent to turn into a spec. Resets the sandbox first.
+          </Text>
+          <Inline space="space.100" alignBlock="end">
+            <Box>
+              <Label labelFor="dp">Project key</Label>
+              <Textfield id="dp" value={demo.projectKey} placeholder="e.g. RM" onChange={(e) => setDemo({ ...demo, projectKey: e.target.value })} />
+            </Box>
+            <Button
+              appearance="primary"
+              isDisabled={demo.busy || !demo.projectKey}
+              onClick={async () => {
+                setDemo({ ...demo, busy: true, result: null });
+                const r = await invoke('demo:seed', { projectKey: demo.projectKey });
+                setDemo({ ...demo, busy: false, result: r });
+                await load();
+              }}
+            >
+              {demo.busy ? 'Creating tickets…' : 'Create demo tickets'}
+            </Button>
+          </Inline>
+          {demo.result ? (
+            <SectionMessage appearance={demo.result.ok ? 'success' : 'error'}>
+              <Text>{demo.result.ok ? `${demo.result.note} Tickets: ${demo.result.created.join(', ')}` : demo.result.error}</Text>
+            </SectionMessage>
+          ) : null}
+        </Stack>
+      </Card>
 
       <Card>
         <Stack space="space.150">

@@ -8,7 +8,7 @@
 //   - an overnight batch load that reverts same-day manual changes
 // Pure functions over a plain state object; persistence lives elsewhere.
 
-import { toDate, isIsoDate } from './dates.js';
+import { toDate, isIsoDate, todayIso, addDays } from './dates.js';
 
 export const CHANNELS = ['web', 'app', 'b2b'];
 
@@ -29,6 +29,7 @@ const CHANNEL_FACTOR = { web: 1, app: 0.97, b2b: 0.9 };
 
 export function initialState(now = Date.now()) {
   const t = new Date(now).toISOString();
+  const today = todayIso(now);
   return {
     version: 1,
     currency: 'USD',
@@ -47,8 +48,8 @@ export function initialState(now = Date.now()) {
         label: 'Contracted peak rate (tour operator allotment)',
         items: ['SYX-REEF'],
         channels: ['web', 'app'],
-        dateFrom: '2026-12-24',
-        dateTo: '2026-12-31',
+        dateFrom: addDays(today, 7),
+        dateTo: addDays(today, 21),
         kind: 'absolute',
         value: 289,
         priority: 90,

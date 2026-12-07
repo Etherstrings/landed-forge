@@ -7,6 +7,7 @@ import { loadSandbox, mutateSandbox, resetSandbox, sandboxToken } from './sandbo
 import { getIssue } from './jira.js';
 import { setSecret } from './store.js';
 import { shopperFor } from './sources.js';
+import { seedDemo } from './demo.js';
 
 const resolver = new Resolver();
 const accountId = (req) => req.context?.accountId || null;
@@ -181,6 +182,15 @@ resolver.define('settings:testSource', async (req) => {
   const { shop, label } = await shopperFor(req.payload.id, settings);
   const r = await shop({ item: req.payload.item, date: req.payload.date, channel: req.payload.channel || 'web' });
   return { label, result: r };
+});
+
+resolver.define('demo:seed', async (req) => {
+  await assertAdmin(req);
+  try {
+    return await seedDemo({ projectKey: req.payload.projectKey, actor: accountId(req) });
+  } catch (e) {
+    return { ok: false, error: String(e?.message || e) };
+  }
 });
 
 export const handler = resolver.getDefinitions();

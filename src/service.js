@@ -6,16 +6,9 @@ import { shopperFor } from './sources.js';
 import { get, set, keys, listByPrefix, del } from './store.js';
 import { addComment, addLabel, removeLabel } from './jira.js';
 import { todayIso } from './engine/dates.js';
+import { STATE, nextState } from './engine/state.js';
 
-export const STATE = {
-  AWAITING: 'AWAITING_CHANGE', // baseline captured, change not seen yet
-  LANDED: 'LANDED',
-  PARTIAL: 'PARTIAL',
-  NOT_LANDED: 'NOT_LANDED',
-  DRIFTED: 'DRIFTED', // was landed, no longer is
-  EXPIRED: 'EXPIRED', // window over
-  CANCELLED: 'CANCELLED',
-};
+export { STATE };
 
 const DEFAULT_SETTINGS = {
   sources: [],
@@ -121,14 +114,6 @@ export async function deleteChange(issueKey) {
   return { ok: true };
 }
 
-function nextState(prev, verdict, windowOver) {
-  if (windowOver) return STATE.EXPIRED;
-  if (verdict === VERDICT.LANDED) return STATE.LANDED;
-  if ((prev === STATE.LANDED || prev === STATE.DRIFTED) && verdict !== VERDICT.NO_DATA) return STATE.DRIFTED;
-  if (verdict === VERDICT.PARTIAL) return STATE.PARTIAL;
-  if (verdict === VERDICT.NOT_LANDED) return prev === STATE.AWAITING ? STATE.AWAITING : STATE.NOT_LANDED;
-  return prev;
-}
 
 /**
  * Verify an issue's rate change against live prices and record evidence.
@@ -147,7 +132,7 @@ export async function verifyChange(issueKey, { trigger = 'manual', actor = null,
 
   const windowOver = c.spec.dateTo < todayIso(now);
   const prevState = c.state;
-  const state = nextState(prevState, ledger.verdict, windowOver);
+  const state = nextState(prevState, ledger.verdict, windowOver, !!c.appliedAt);
   const ledgerKey = keys.ledger(issueKey, now);
   await set(ledgerKey, ledger);
 

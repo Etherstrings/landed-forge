@@ -6,7 +6,7 @@
   "description": "Landed: verify that travel pricing changes actually reached customers. Forge app for Jira + Rovo + MCP.",
   "license": "MIT",
   "scripts": {
-    "test": "node --test test/",
+    "test": "node --test test/*.test.js",
     "lint": "forge lint"
   },
   "dependencies": {
