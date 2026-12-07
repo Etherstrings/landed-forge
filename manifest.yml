@@ -8,6 +8,15 @@ modules:
       title: Landed · price change
       icon: resource:static;icon.svg
 
+  jira:issueContext:
+    - key: landed-issue-glance
+      resource: context
+      resolver:
+        function: resolver
+      render: native
+      title: Price change live?
+      label: Landed
+
   jira:globalPage:
     - key: landed-rate-desk
       resource: desk
@@ -276,6 +285,8 @@ resources:
     path: src/frontend/desk.jsx
   - key: settings
     path: src/frontend/settings.jsx
+  - key: context
+    path: src/frontend/context.jsx
   - key: static
     path: static
   - key: prompts

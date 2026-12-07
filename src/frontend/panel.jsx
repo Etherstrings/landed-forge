@@ -108,7 +108,7 @@ function App() {
               <Text>{fmtTime(change.appliedAt)}</Text>
             </Stack>
             <Stack space="space.050">
-              <Text size="small">Time to effect</Text>
+              <Text size="small">Applied → verified live</Text>
               <Text>{fmtDuration(change.timeToEffectSec)}</Text>
             </Stack>
             <Stack space="space.050">
