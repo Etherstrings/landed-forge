@@ -1,0 +1,305 @@
+modules:
+  jira:issuePanel:
+    - key: landed-issue-panel
+      resource: panel
+      resolver:
+        function: resolver
+      render: native
+      title: Landed · price change
+      icon: resource:static;icon.svg
+
+  jira:globalPage:
+    - key: landed-rate-desk
+      resource: desk
+      resolver:
+        function: resolver
+      render: native
+      title: Landed · Rate Desk
+      icon: resource:static;icon.svg
+
+  jira:adminPage:
+    - key: landed-settings
+      resource: settings
+      resolver:
+        function: resolver
+      render: native
+      title: Landed settings
+
+  jira:workflowValidator:
+    - key: landed-done-validator
+      name: Landed - price change must be live
+      description: Blocks the transition unless Landed verifies the ticket's price change on live customer-facing prices.
+      function: validateDone
+      projectTypes:
+        - company-managed
+        - team-managed
+
+  trigger:
+    - key: landed-done-gate
+      function: onIssueUpdated
+      events:
+        - avi:jira:updated:issue
+      filter:
+        ignoreSelf: true
+
+  scheduledTrigger:
+    - key: landed-drift-watch
+      function: driftWatch
+      interval: hour
+
+  webtrigger:
+    - key: sandbox-api
+      function: sandboxApi
+      response:
+        type: dynamic
+
+  rovo:agent:
+    - key: landed-rate-desk-analyst
+      name: Rate Desk Analyst
+      description: Turns pricing requests into verifiable rate-change specs and proves on live prices whether each change has landed.
+      icon: resource:static;agent.svg
+      prompt: resource:prompts;agent.md
+      conversationStarters:
+        - Is the price change on this ticket live on every channel?
+        - Draft a rate-change spec from this ticket
+        - Which active price changes have not landed or have drifted?
+        - Does this change collide with any other open price change?
+      actions:
+        - get-rate-change
+        - draft-rate-change
+        - verify-rate-change
+        - check-collisions
+        - shop-price
+        - list-active-changes
+        - mark-rate-change-applied
+        - sandbox-catalog
+
+  rovo:mcp:
+    - key: landed-mcp
+      name: Landed price verification
+      tools:
+        - get-rate-change
+        - draft-rate-change
+        - verify-rate-change
+        - check-collisions
+        - shop-price
+        - list-active-changes
+        - mark-rate-change-applied
+        - sandbox-catalog
+
+  action:
+    - key: get-rate-change
+      name: Get rate change
+      function: getRateChange
+      actionVerb: GET
+      description: >
+        Read the rate-change spec, current landing state, per-channel results, failing samples and collisions for a Jira issue.
+        If the issue has no spec yet, returns the ticket text and the item catalog so a spec can be drafted.
+      inputs:
+        issueKey:
+          title: Issue key
+          type: string
+          required: true
+          description: Jira issue key of the pricing request, e.g. RM-12.
+
+    - key: draft-rate-change
+      name: Declare rate change spec
+      function: draftRateChange
+      actionVerb: CREATE
+      description: >
+        Declare the expected effect of a price change on a Jira issue BEFORE it is applied, and capture baseline live prices.
+        Use the exact item codes (hotel property codes or flight routes) and ISO dates. Call this before changing prices.
+      inputs:
+        issueKey:
+          title: Issue key
+          type: string
+          required: true
+          description: Jira issue key, e.g. RM-12.
+        items:
+          title: Items
+          type: string
+          required: true
+          description: Comma-separated property codes or routes, e.g. "SYX-COVE,SYX-PALM" or "PEK-SYX".
+        channels:
+          title: Channels
+          type: string
+          required: false
+          description: Comma-separated sales channels among web, app, b2b. Defaults to all three.
+        dateFrom:
+          title: First stay/travel date
+          type: string
+          required: true
+          description: First stay or travel date affected, YYYY-MM-DD.
+        dateTo:
+          title: Last stay/travel date
+          type: string
+          required: true
+          description: Last stay or travel date affected (inclusive), YYYY-MM-DD.
+        effectType:
+          title: Effect type
+          type: string
+          required: true
+          description: One of percent (relative change vs current price), absolute (fixed price) or promo (a promo code must be offered).
+        effectValue:
+          title: Effect value
+          type: number
+          required: false
+          description: For percent, the change in percent (e.g. -15 for 15% off). For absolute, the target price.
+        promoCode:
+          title: Promo code
+          type: string
+          required: false
+          description: For effectType promo, the code that must be offered, e.g. XMAS15.
+        product:
+          title: Product
+          type: string
+          required: false
+          description: hotel or flight. Defaults to hotel.
+
+    - key: verify-rate-change
+      name: Verify rate change on live prices
+      function: verifyRateChange
+      actionVerb: GET
+      description: >
+        Shop live customer-facing prices for the issue's rate change and return a deterministic verdict
+        (LANDED, PARTIAL, NOT_LANDED), per-channel results and failing samples with diagnoses.
+        Only report a price change as done when this returns doneAllowed true.
+      inputs:
+        issueKey:
+          title: Issue key
+          type: string
+          required: true
+          description: Jira issue key, e.g. RM-12.
+
+    - key: check-collisions
+      name: Check collisions with other price changes
+      function: checkCollisions
+      actionVerb: GET
+      description: Find other open rate changes that touch the same items, channels and dates as this issue's change.
+      inputs:
+        issueKey:
+          title: Issue key
+          type: string
+          required: true
+          description: Jira issue key, e.g. RM-12.
+
+    - key: shop-price
+      name: Shop a live price
+      function: shopPrice
+      actionVerb: GET
+      description: Look up the live customer-facing price and offered promo codes for one item and date, per channel.
+      inputs:
+        item:
+          title: Item
+          type: string
+          required: true
+          description: Property code or route, e.g. SYX-COVE.
+        date:
+          title: Date
+          type: string
+          required: true
+          description: Stay or travel date, YYYY-MM-DD.
+        channel:
+          title: Channels
+          type: string
+          required: false
+          description: Comma-separated channels among web, app, b2b. Defaults to all.
+
+    - key: list-active-changes
+      name: List active price changes
+      function: listActiveChanges
+      actionVerb: GET
+      description: List open rate changes and their landing state. Optionally filter by state (AWAITING_CHANGE, LANDED, PARTIAL, NOT_LANDED, DRIFTED).
+      inputs:
+        state:
+          title: State filter
+          type: string
+          required: false
+          description: Optional state to filter by, e.g. DRIFTED.
+
+    - key: mark-rate-change-applied
+      name: Mark rate change applied
+      function: markRateChangeApplied
+      actionVerb: UPDATE
+      description: Record that the change was just applied in the pricing system, so Landed can measure time-to-effect. Does not mark it done.
+      inputs:
+        issueKey:
+          title: Issue key
+          type: string
+          required: true
+          description: Jira issue key, e.g. RM-12.
+
+    - key: sandbox-catalog
+      name: List sandbox items
+      function: sandboxCatalog
+      actionVerb: GET
+      description: List the hotels and flight routes (with codes), channels and active pricing rules in the built-in sandbox booking engine.
+      inputs:
+        verbose:
+          title: Verbose
+          type: boolean
+          required: false
+          description: Unused; reserved.
+
+  function:
+    - key: resolver
+      handler: index.resolver
+    - key: getRateChange
+      handler: index.getRateChange
+    - key: draftRateChange
+      handler: index.draftRateChange
+    - key: verifyRateChange
+      handler: index.verifyRateChange
+    - key: checkCollisions
+      handler: index.checkCollisions
+    - key: shopPrice
+      handler: index.shopPrice
+    - key: listActiveChanges
+      handler: index.listActiveChanges
+    - key: markRateChangeApplied
+      handler: index.markRateChangeApplied
+    - key: sandboxCatalog
+      handler: index.sandboxCatalog
+    - key: onIssueUpdated
+      handler: index.onIssueUpdated
+    - key: validateDone
+      handler: index.validateDone
+    - key: driftWatch
+      handler: index.driftWatch
+    - key: sandboxApi
+      handler: index.sandboxApi
+
+resources:
+  - key: panel
+    path: src/frontend/panel.jsx
+  - key: desk
+    path: src/frontend/desk.jsx
+  - key: settings
+    path: src/frontend/settings.jsx
+  - key: static
+    path: static
+  - key: prompts
+    path: prompts
+
+permissions:
+  scopes:
+    - read:jira-work
+    - write:jira-work
+    - read:jira-user
+    - storage:app
+  external:
+    fetch:
+      backend:
+        - '*'
+
+app:
+  id: ari:cloud:ecosystem::app/00000000-0000-0000-0000-000000000000
+  runtime:
+    name: nodejs24.x
+  rovo:
+    tag: landed
+    description: Proves travel price changes are live on customer-facing prices before Done.
+    keywords:
+      - pricing
+      - travel
+      - verification

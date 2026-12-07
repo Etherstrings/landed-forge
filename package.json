@@ -1,0 +1,23 @@
+{
+  "name": "landed",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Landed: verify that travel pricing changes actually reached customers. Forge app for Jira + Rovo + MCP.",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test test/",
+    "lint": "forge lint"
+  },
+  "dependencies": {
+    "@forge/api": "^8.6.0",
+    "@forge/bridge": "^7.5.0",
+    "@forge/kvs": "^2.1.4",
+    "@forge/react": "^12.6.1",
+    "@forge/resolver": "^2.0.2",
+    "react": "^18.3.1"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}
