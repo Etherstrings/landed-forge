@@ -118,7 +118,8 @@ test('drift watch catches the overnight rate load and reopens Done tickets', asy
   const token = L.kvsFake.__secrets.get('sandbox:token');
   const b = await L.sandboxApi({ queryParameters: { op: ['batch'] }, headers: { 'x-landed-token': token }, body: '' });
   assert.equal(b.statusCode, 200);
-  await L.driftWatch();
+  const r = await call('desk:drift'); // the Rate Desk button runs the same watch as the hourly trigger
+  assert.deepEqual(r.reopened, ['RM-3']);
   assert.equal((await change('RM-3')).state, 'DRIFTED');
   assert.equal((await change('RM-2')).state, 'DRIFTED');
   assert.equal(L.apiFake.jira.issues.get('RM-3').status, '3', 'Done ticket reopened after drift');

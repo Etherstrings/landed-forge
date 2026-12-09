@@ -2,7 +2,8 @@
 // caller chooses and plays each one into a different, real landing state using
 // the sandbox pricing system. Dates are relative to today, so the demo works
 // whenever it is run.
-import api, { route } from '@forge/api';
+import { route } from '@forge/api';
+import { api } from './forgeInterop.js';
 import * as sandbox from './engine/sandbox.js';
 import { addDays, todayIso } from './engine/dates.js';
 import { loadSandbox, saveSandbox } from './sandboxStore.js';

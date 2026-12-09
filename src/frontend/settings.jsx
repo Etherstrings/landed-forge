@@ -52,10 +52,7 @@ function Settings() {
 
   return (
     <Stack space="space.300">
-      <Stack space="space.050">
-        <Heading size="large">Landed settings</Heading>
-        <Text>Where Landed reads live customer-facing prices, and how it enforces "Done means live".</Text>
-      </Stack>
+      <Text>Where Landed reads live customer-facing prices, and how it enforces "Done means live".</Text>
       {msg ? (
         <SectionMessage appearance="information">
           <Text>{msg}</Text>

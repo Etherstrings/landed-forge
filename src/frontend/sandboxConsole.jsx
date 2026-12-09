@@ -21,14 +21,15 @@ import { invoke } from '@forge/bridge';
 import { Card, fmtTime } from './common.jsx';
 
 const CH = ['web', 'app', 'b2b'];
+const isoInDays = (n) => new Date(Date.now() + n * 86400000).toISOString().slice(0, 10);
 
 // A stand-in for a travel company's pricing admin, so Landed can be tried end to end.
 export function SandboxConsole({ onChanged }) {
   const [data, setData] = useState(null);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState(null);
-  const [rule, setRule] = useState({ items: [], channels: ['web', 'app'], kind: 'percent', value: '', code: '', dateFrom: '', dateTo: '', ticket: '', priority: '50' });
-  const [quote, setQuote] = useState({ item: 'SYX-COVE', date: '', rows: null });
+  const [rule, setRule] = useState({ items: [], channels: ['web', 'app'], kind: 'percent', value: '', code: '', dateFrom: isoInDays(7), dateTo: isoInDays(14), ticket: '', priority: '50' });
+  const [quote, setQuote] = useState({ item: 'SYX-COVE', date: isoInDays(10), rows: null });
 
   const load = async () => setData(await invoke('sandbox:load'));
   useEffect(() => {

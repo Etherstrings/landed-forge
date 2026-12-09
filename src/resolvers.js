@@ -1,6 +1,7 @@
 // Resolver for all UI Kit surfaces (issue panel, Rate Desk, settings).
-import Resolver from '@forge/resolver';
-import api, { route, webTrigger } from '@forge/api';
+import { Resolver } from './forgeInterop.js';
+import { route, webTrigger } from '@forge/api';
+import { api } from './forgeInterop.js';
 import * as svc from './service.js';
 import * as sandbox from './engine/sandbox.js';
 import { loadSandbox, mutateSandbox, resetSandbox, sandboxToken } from './sandboxStore.js';
@@ -8,6 +9,7 @@ import { getIssue } from './jira.js';
 import { setSecret } from './store.js';
 import { shopperFor } from './sources.js';
 import { seedDemo } from './demo.js';
+import { runDriftWatch } from './triggers.js';
 
 const resolver = new Resolver();
 const accountId = (req) => req.context?.accountId || null;
@@ -86,7 +88,7 @@ resolver.define('desk:verifyAll', async (req) => {
   return { results };
 });
 
-resolver.define('desk:drift', async () => svc.driftSweep({ jiraAs: 'user' }));
+resolver.define('desk:drift', async () => runDriftWatch('user'));
 
 resolver.define('desk:ledger', async (req) => svc.latestLedger(req.payload.issueKey));
 

@@ -69,7 +69,7 @@ function Desk() {
     const r = await invoke('desk:drift');
     await load();
     setBusy(null);
-    setMsg(`Drift watch checked ${r.checked} landed change(s); ${r.drifted.length ? 'drifted: ' + r.drifted.join(', ') : 'none drifted'}.`);
+    setMsg(`Drift watch checked ${r.checked} landed change(s); ${r.drifted.length ? 'drifted: ' + r.drifted.join(', ') : 'none drifted'}${r.reopened?.length ? '; reopened ' + r.reopened.join(', ') : ''}.`);
   };
   const open = async (key) => {
     setSelected(key);
@@ -108,10 +108,7 @@ function Desk() {
   return (
     <Stack space="space.300">
       <Inline spread="space-between" alignBlock="center">
-        <Stack space="space.050">
-          <Heading size="large">Rate Desk</Heading>
-          <Text>Every price change, proven on live customer-facing prices.</Text>
-        </Stack>
+        <Text>Every price change, proven on live customer-facing prices.</Text>
         <Inline space="space.100">
           <Button onClick={drift} isDisabled={!!busy}>
             {busy === 'drift' ? 'Checking…' : 'Run drift watch now'}

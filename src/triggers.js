@@ -45,16 +45,25 @@ export async function validateDone(args) {
 }
 
 export async function driftWatch() {
-  const res = await svc.driftSweep({ jiraAs: 'app' });
+  const res = await runDriftWatch('app');
   console.log(`drift watch: checked ${res.checked}, drifted ${res.drifted.join(',') || 'none'}`);
+}
+
+// Shared by the hourly trigger and the Rate Desk "Run drift watch now" button.
+export async function runDriftWatch(jiraAs) {
+  const res = await svc.driftSweep({ jiraAs });
+  const { autoReopen } = await svc.getSettings();
+  const reopened = [];
   for (const key of res.drifted) {
-    const c = await svc.getChange(key);
     // Reopen drifted tickets that are Done so the drift lands back in someone's queue.
-    if (c && (await svc.getSettings()).autoReopen) await reopenIfDone(key);
+    if (autoReopen && (await reopenIfDone(key))) reopened.push(key);
   }
+  return { ...res, reopened };
 }
 
 async function reopenIfDone(issueKey) {
   const issue = await getIssue(issueKey, 'app', 'status').catch(() => null);
-  if (issue?.fields?.status?.statusCategory?.key === 'done') await reopen(issueKey, null, 'app');
+  if (issue?.fields?.status?.statusCategory?.key !== 'done') return false;
+  await reopen(issueKey, null, 'app');
+  return true;
 }

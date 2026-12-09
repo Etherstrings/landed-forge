@@ -1,6 +1,7 @@
 // Thin Jira REST helpers. `as` is 'user' (resolvers, Rovo/MCP actions: respects the
 // caller's permissions) or 'app' (triggers, scheduled jobs).
-import api, { route } from '@forge/api';
+import { route } from '@forge/api';
+import { api } from './forgeInterop.js';
 
 const client = (as) => (as === 'app' ? api.asApp() : api.asUser());
 
