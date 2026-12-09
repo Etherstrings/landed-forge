@@ -37,7 +37,8 @@ modules:
   jira:workflowValidator:
     - key: landed-done-validator
       name: Landed - price change must be live
-      description: Blocks the transition unless Landed verifies the ticket's price change on live customer-facing prices.
+      description: Blocks the transition unless Landed verifies the ticket's price
+        change on live customer-facing prices.
       function: validateDone
       projectTypes:
         - company-managed
@@ -65,7 +66,8 @@ modules:
   rovo:agent:
     - key: landed-rate-desk-analyst
       name: Rate Desk Analyst
-      description: Turns pricing requests into verifiable rate-change specs and proves on live prices whether each change has landed.
+      description: Turns pricing requests into verifiable rate-change specs and proves
+        on live prices whether each change has landed.
       icon: resource:static;agent.svg
       prompt: resource:prompts;agent.md
       conversationStarters:
@@ -102,8 +104,10 @@ modules:
       function: getRateChange
       actionVerb: GET
       description: >
-        Read the rate-change spec, current landing state, per-channel results, failing samples and collisions for a Jira issue.
-        If the issue has no spec yet, returns the ticket text and the item catalog so a spec can be drafted.
+        Read the rate-change spec, current landing state, per-channel results,
+        failing samples and collisions for a Jira issue. If the issue has no
+        spec yet, returns the ticket text and the item catalog so a spec can be
+        drafted.
       inputs:
         issueKey:
           title: Issue key
@@ -116,8 +120,10 @@ modules:
       function: draftRateChange
       actionVerb: CREATE
       description: >
-        Declare the expected effect of a price change on a Jira issue BEFORE it is applied, and capture baseline live prices.
-        Use the exact item codes (hotel property codes or flight routes) and ISO dates. Call this before changing prices.
+        Declare the expected effect of a price change on a Jira issue BEFORE it
+        is applied, and capture baseline live prices. Use the exact item codes
+        (hotel property codes or flight routes) and ISO dates. Call this before
+        changing prices.
       inputs:
         issueKey:
           title: Issue key
@@ -128,12 +134,14 @@ modules:
           title: Items
           type: string
           required: true
-          description: Comma-separated property codes or routes, e.g. "SYX-COVE,SYX-PALM" or "PEK-SYX".
+          description: Comma-separated property codes or routes, e.g. "SYX-COVE,SYX-PALM"
+            or "PEK-SYX".
         channels:
           title: Channels
           type: string
           required: false
-          description: Comma-separated sales channels among web, app, b2b. Defaults to all three.
+          description: Comma-separated sales channels among web, app, b2b. Defaults to all
+            three.
         dateFrom:
           title: First stay/travel date
           type: string
@@ -148,12 +156,14 @@ modules:
           title: Effect type
           type: string
           required: true
-          description: One of percent (relative change vs current price), absolute (fixed price) or promo (a promo code must be offered).
+          description: One of percent (relative change vs current price), absolute (fixed
+            price) or promo (a promo code must be offered).
         effectValue:
           title: Effect value
           type: number
           required: false
-          description: For percent, the change in percent (e.g. -15 for 15% off). For absolute, the target price.
+          description: For percent, the change in percent (e.g. -15 for 15% off). For
+            absolute, the target price.
         promoCode:
           title: Promo code
           type: string
@@ -170,9 +180,10 @@ modules:
       function: verifyRateChange
       actionVerb: GET
       description: >
-        Shop live customer-facing prices for the issue's rate change and return a deterministic verdict
-        (LANDED, PARTIAL, NOT_LANDED), per-channel results and failing samples with diagnoses.
-        Only report a price change as done when this returns doneAllowed true.
+        Shop live customer-facing prices for the issue's rate change and return
+        a deterministic verdict (LANDED, PARTIAL, NOT_LANDED), per-channel
+        results and failing samples with diagnoses. Only report a price change
+        as done when this returns doneAllowed true.
       inputs:
         issueKey:
           title: Issue key
@@ -184,7 +195,8 @@ modules:
       name: Check collisions with other price changes
       function: checkCollisions
       actionVerb: GET
-      description: Find other open rate changes that touch the same items, channels and dates as this issue's change.
+      description: Find other open rate changes that touch the same items, channels
+        and dates as this issue's change.
       inputs:
         issueKey:
           title: Issue key
@@ -196,7 +208,8 @@ modules:
       name: Shop a live price
       function: shopPrice
       actionVerb: GET
-      description: Look up the live customer-facing price and offered promo codes for one item and date, per channel.
+      description: Look up the live customer-facing price and offered promo codes for
+        one item and date, per channel.
       inputs:
         item:
           title: Item
@@ -218,7 +231,8 @@ modules:
       name: List active price changes
       function: listActiveChanges
       actionVerb: GET
-      description: List open rate changes and their landing state. Optionally filter by state (AWAITING_CHANGE, LANDED, PARTIAL, NOT_LANDED, DRIFTED).
+      description: List open rate changes and their landing state. Optionally filter
+        by state (AWAITING_CHANGE, LANDED, PARTIAL, NOT_LANDED, DRIFTED).
       inputs:
         state:
           title: State filter
@@ -230,7 +244,8 @@ modules:
       name: Mark rate change applied
       function: markRateChangeApplied
       actionVerb: UPDATE
-      description: Record that the change was just applied in the pricing system, so Landed can measure time-to-effect. Does not mark it done.
+      description: Record that the change was just applied in the pricing system, so
+        Landed can measure time-to-effect. Does not mark it done.
       inputs:
         issueKey:
           title: Issue key
@@ -242,7 +257,8 @@ modules:
       name: List sandbox items
       function: sandboxCatalog
       actionVerb: GET
-      description: List the hotels and flight routes (with codes), channels and active pricing rules in the built-in sandbox booking engine.
+      description: List the hotels and flight routes (with codes), channels and active
+        pricing rules in the built-in sandbox booking engine.
       inputs:
         verbose:
           title: Verbose
@@ -304,7 +320,7 @@ permissions:
         - '*'
 
 app:
-  id: ari:cloud:ecosystem::app/00000000-0000-0000-0000-000000000000
+  id: ari:cloud:ecosystem::app/e66ffdae-e6c8-4c71-b88b-24cc945da3a9
   runtime:
     name: nodejs24.x
   rovo:

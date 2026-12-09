@@ -21,7 +21,11 @@ npm test --silent
 
 if grep -q '00000000-0000-0000-0000-000000000000' manifest.yml; then
   step "Registering the app (first run only)"
-  forge register "Landed" --accept-terms --non-interactive
+  SPACE_ID="${LANDED_DEV_SPACE:-$(forge developer-spaces list --json 2>/dev/null | grep -oE '"id": *"[0-9a-f-]+"' | head -1 | grep -oE '[0-9a-f-]{36}' || true)}"
+  if [ -z "$SPACE_ID" ]; then
+    SPACE_ID=$(forge developer-spaces create "Landed" --non-interactive --json | grep -oE '[0-9a-f-]{36}' | head -1)
+  fi
+  forge register "Landed" -s "$SPACE_ID" --accept-terms --non-interactive
 fi
 
 step "Demo site"
