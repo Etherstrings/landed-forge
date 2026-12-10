@@ -117,6 +117,7 @@ export function shop(state, { item: code, date, channel }, nowMs = Date.now()) {
     currency: state.currency,
     promos,
     appliedRule: priceRule ? priceRule.id : null,
+    appliedRuleOrigin: priceRule ? priceRule.origin : null,
     servedAt: new Date(nowMs).toISOString(),
   };
 }

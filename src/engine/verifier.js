@@ -149,6 +149,9 @@ function diagnose(sample, exp, obs, baseline) {
   const base = baseline?.prices?.[sampleKey(sample)]?.price;
   if (sample.kind === 'guard') return `price changed outside the requested window (${base} → ${obs.price})`;
   if (exp.promo) return `promo ${exp.promo} not offered`;
+  // A non-manual rule (e.g. a contracted rate) serving the price means something outranks this change.
+  if (obs.appliedRule && obs.appliedRuleOrigin && obs.appliedRuleOrigin !== 'manual')
+    return `served by ${obs.appliedRuleOrigin} rule ${obs.appliedRule}, which outranks this change`;
   if (base != null && obs.price === base) return 'still at the old price, change not visible on this channel';
   return `observed ${obs.price}, expected ${exp.price}`;
 }

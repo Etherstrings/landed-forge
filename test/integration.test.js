@@ -57,6 +57,7 @@ test('agent action explains why RM-4 is not live (contracted rate wins)', async 
   assert.equal(r.ok, true);
   assert.equal(r.doneAllowed, false);
   assert.equal(r.failingSamples[0].servedByRule, 'R-CONTRACT-1');
+  assert.match(r.explanation, /served by contract rule R-CONTRACT-1/);
   assert.match(r.instruction, /Do NOT report/);
 });
 
