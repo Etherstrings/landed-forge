@@ -5,7 +5,10 @@
 **Category:** Apps for Specialized Industries
 **Bonus prize:** Best app with Atlassian MCP (also ships a Rovo agent + reusable actions)
 **Built with:** atlassian-forge, jira, jira-service-management, rovo, rovo-agents, rovo-mcp, forge-ui-kit, forge-kvs, javascript, node.js
-**Try it out:** installation link (from Distribution → Sharing) · GitHub repo · YouTube video
+**Try it out:**
+- Installation link (Jira): https://developer.atlassian.com/console/install/e66ffdae-e6c8-4c71-b88b-24cc945da3a9?signature=AYABeHakG%2F7ILYPNiZ6vetyZs1MAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBWNmez5L8U8rmL7w86p5TTgAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDEniqH5vstcbzfySqwIBEIA7Vm1eCBAXo34zwuvKEBWHytJwUzTjcAdag17mRATdlgJ%2BCHCEJWCgWoQeTTocU6dIp322bTDNTBR%2F%2FIsAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgH0XMVuj%2FC9QNGmmol%2FXGJ%2FAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQM3OFc668RSeIh9FdmAgEQgDtP3wAbKf%2FrvxLAJlMQ7Dnawz9GFGviPd6Sqx6%2BJLXSbxUUx9iagaIBH2T7yifthTdZS%2FTsAv6BTN7ByAAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAXh802PEvKPfzbwf1dq%2BycgAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAw7LzOwluuwV%2BEvPEMCARCAOxNrnANYjS%2Bvnl39PLy1zYS8lvs8%2FTbX6nT8KamVl0VGjagXcaY1jKh8%2FSoY6n32cBNWMHJ9K3dflUyUAgAAAAAMAAAQAAAAAAAAAAAAAAAAABLht0XIeXhb69EFD%2F5uG%2Bz%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADKUcWidp7ofQnm5RoPuCi3izWoqh%2FQgmHkoVhP4iKq30QK3sYGWd7gtyAMZBKKmEcP38a4ap5rh8XapA5iFreS2UUI%3D&product=jira
+- GitHub: https://github.com/Etherstrings/landed-forge
+- Video: YouTube link (added at submission)
 
 ---
 
@@ -73,7 +76,7 @@ Landed is a Forge app for Jira (also works in Jira Service Management request pr
 1. Open the **installation link**, choose your site and install on **Jira**. You need site admin rights.
 2. Jira → **Apps → Manage apps → Landed settings** → **Try it in 2 minutes**. Enter a project key you can create issues in (any project), then click **Create demo tickets**. This creates six pricing tickets.
 3. Jira → **Apps → Landed · Rate Desk**: see all six changes by state. The **Sandbox pricing system** tab is the simulated pricing admin.
-4. Open the ticket "Sanya beach hotels: −15%…" and the **Landed · price change** panel: evidence shows app 0/N. Try moving the ticket to **Done**; within a few seconds it moves back with an evidence comment (refresh the issue). In the Sandbox tab click **Flush cache** on *app*, then **Verify on live prices**: LANDED, and Done now sticks.
+4. Open the ticket "Sanya beach hotels: −15%…". If the **Landed · price change** panel isn't shown yet, open it from the issue's app button (⬡ **View app actions** → **Landed · price change**). Evidence shows app 0/8. Move the ticket to **Done**: within a few seconds it moves back with an evidence comment (refresh the issue). In the Sandbox tab click **Flush cache** on *app*, then **Verify on live prices**: LANDED, and Done now sticks.
 5. **Strict mode (optional):** company-managed project workflow → transition to Done → add the validator **"Landed - price change must be live"**.
 6. **Rovo agent:** open the ticket "January promo: code SNOW26…", open Rovo chat, pick **Rate Desk Analyst**, and ask "Draft a rate-change spec from this ticket".
 7. **MCP (optional):**
@@ -82,16 +85,25 @@ Landed is a Forge app for Jira (also works in Jira Service Management request pr
    - The skill file is `skills/landed/SKILL.md` in the repo. The sandbox API URL and token are on the Landed settings page.
 8. **Drift:** Sandbox tab → **Run nightly batch**, then Rate Desk → **Run drift watch now**. Landed changes become DRIFTED, get labelled, and Done tickets reopen.
 
-## Screenshots to capture (in order)
-1. REV-3 issue view: Landed panel showing **Partially landed**, per-channel badges (web 8/8, app 0/8), failures-only evidence table.
-2. REV-3 activity: the "moved back to Backlog" comment with evidence.
-3. Workflow editor: the Landed validator on the Done transition, plus the blocked-transition error dialog.
-4. Sandbox pricing system tab: channel cards (app "cache stuck"), rules table including R-CONTRACT-1.
-5. REV-3 after the flush: **Landed**, applied → verified live time.
-6. REV-4: evidence rows showing "served by rule R-CONTRACT-1".
-7. REV-1: **Drifted** banner + `landed-drift` label.
-8. Rovo chat: Rate Desk Analyst drafting the SNOW26 spec as a table.
-9. Claude Code terminal: MCP tool calls ending in LANDED.
-10. Rate Desk: red "Done but not live" banner, stat tiles, chart, table.
-11. Settings: price source form + demo-ticket card.
-12. Issue context glance in the right sidebar ("Price change live?").
+## Screenshots (in `video/screenshots/`, upload in this order)
+1. `00-cover.png`: title card.
+2. `01-partial-evidence.png`: the REV-3 panel, **Partially landed**, app 0/8, "still at the old price".
+3. `02-done-gate-comment.png`: the Done gate's evidence comment after the ticket was moved back.
+4. `03-strict-validator.png`: strict mode, "Transition failed" with the contracted-rate reason.
+5. `04-sandbox-cache-stuck.png`: sandbox pricing system with the app cache stuck.
+6. `05-landed-after-flush.png`: **Landed on every sampled price** after the flush.
+7. `06-contract-rule.png`: REV-4 evidence, "served by contract rule R-CONTRACT-1".
+8. `07-drifted.png`: REV-1 **drifted**, with the `landed-drift` label.
+9. `08-rovo-spec.png`: Rate Desk Analyst (Rovo) with the declared spec.
+10. `09-rovo-verify.png`: Rovo reporting NOT_LANDED with evidence instead of guessing.
+11. `13-claude-code-mcp.png`: Claude Code over Atlassian MCP, PARTIAL → wait → LANDED.
+12. `11-rate-desk-alarm.png`: Rate Desk, "Done in Jira but not live for customers".
+13. `12-price-source-form.png`: connecting a real pricing API.
+
+## YouTube upload
+- **Title:** Landed: price changes are done when customers can see them (Codegeist 2026)
+- **Visibility:** Public
+- **Description:**
+  Landed is an Atlassian Forge app for Jira. It proves travel price changes on live customer-facing prices, refuses Done until they're true, and catches changes that silently revert. Built for Codegeist 2026 (Apps for Specialized Industries, Atlassian MCP).
+  Code: https://github.com/Etherstrings/landed-forge
+  00:00 Intro · 00:05 The problem · 00:49 Declare and prove · 01:25 Done gate and strict validator · 01:47 Fix and land · 02:05 Diagnosis and drift · 02:28 Rovo agent · 02:53 Any agent through MCP · 03:22 Rate Desk

@@ -6,3 +6,4 @@ dist/
 video/raw/
 docs/research/
 .devtools/
+video/*.mp4
