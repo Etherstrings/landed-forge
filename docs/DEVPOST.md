@@ -83,13 +83,13 @@ Landed is a Forge app for Jira (also works in Jira Service Management request pr
 8. **Drift:** Sandbox tab → **Run nightly batch**, then Rate Desk → **Run drift watch now**. Landed changes become DRIFTED, get labelled, and Done tickets reopen.
 
 ## Screenshots to capture (in order)
-1. RM-3 issue view: Landed panel showing **Partially landed**, per-channel badges (web 8/8, app 0/8), failures-only evidence table.
-2. RM-3 activity: the "moved back to In Progress" comment with evidence.
+1. REV-3 issue view: Landed panel showing **Partially landed**, per-channel badges (web 8/8, app 0/8), failures-only evidence table.
+2. REV-3 activity: the "moved back to Backlog" comment with evidence.
 3. Workflow editor: the Landed validator on the Done transition, plus the blocked-transition error dialog.
 4. Sandbox pricing system tab: channel cards (app "cache stuck"), rules table including R-CONTRACT-1.
-5. RM-3 after the flush: **Landed**, applied → verified live time.
-6. RM-4: evidence rows showing "served by rule R-CONTRACT-1".
-7. RM-1: **Drifted** banner + `landed-drift` label.
+5. REV-3 after the flush: **Landed**, applied → verified live time.
+6. REV-4: evidence rows showing "served by rule R-CONTRACT-1".
+7. REV-1: **Drifted** banner + `landed-drift` label.
 8. Rovo chat: Rate Desk Analyst drafting the SNOW26 spec as a table.
 9. Claude Code terminal: MCP tool calls ending in LANDED.
 10. Rate Desk: red "Done but not live" banner, stat tiles, chart, table.

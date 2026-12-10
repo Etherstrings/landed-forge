@@ -70,7 +70,7 @@ function Settings() {
           <Inline space="space.100" alignBlock="end">
             <Box>
               <Label labelFor="dp">Project key</Label>
-              <Textfield id="dp" value={demo.projectKey} placeholder="e.g. RM" onChange={(e) => setDemo({ ...demo, projectKey: e.target.value })} />
+              <Textfield id="dp" value={demo.projectKey} placeholder="e.g. REV" onChange={(e) => setDemo({ ...demo, projectKey: e.target.value })} />
             </Box>
             <Button
               appearance="primary"

@@ -1,0 +1,27 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+html,body{margin:0;width:1280px;height:720px;background:#0B1F44;font-family:-apple-system,"SF Pro Display","Helvetica Neue",Arial,sans-serif;color:#fff;overflow:hidden}
+.wrap{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:0 110px}
+.logo{display:flex;align-items:center;gap:18px;margin-bottom:34px}
+.mark{width:56px;height:56px;border-radius:14px;background:linear-gradient(135deg,#2684FF,#36B37E);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:30px}
+.name{font-size:44px;font-weight:800;letter-spacing:-.5px}
+h1{font-size:56px;line-height:1.12;margin:0 0 26px;font-weight:800;letter-spacing:-1px;max-width:1000px}
+p{font-size:26px;line-height:1.45;margin:0;color:#B3C7E6;max-width:980px}
+.tags{margin-top:44px;display:flex;gap:12px;flex-wrap:wrap}
+.tag{font-size:19px;padding:8px 16px;border-radius:999px;background:rgba(255,255,255,.1);color:#DEEBFF}
+.foot{position:absolute;bottom:36px;left:110px;font-size:18px;color:#7A8FB3}
+</style></head><body><div class="wrap" id="w"></div><div class="foot" id="f"></div>
+<script>
+const q=new URLSearchParams(location.search);
+const v=q.get('v');
+const W=document.getElementById('w'), F=document.getElementById('f');
+if(v==='title'){W.innerHTML=`<div class="logo"><div class="mark">✓</div><div class="name">Landed</div></div>
+<h1>Price changes are done when customers can see them.</h1>
+<p>A Forge app for Jira that proves travel price changes on live customer-facing prices, refuses Done until they're true, and catches silent reverts.</p>
+<div class="tags"><span class="tag">Jira</span><span class="tag">Rovo agent</span><span class="tag">Atlassian MCP</span><span class="tag">Forge</span></div>`;
+F.textContent='Codegeist 2026 · Apps for Specialized Industries';}
+else {W.innerHTML=`<div class="logo"><div class="mark">✓</div><div class="name">Landed</div></div>
+<h1>The agent claims. Landed proves.</h1>
+<p>Declare → baseline → verify on live prices · Done gate &amp; strict validator · hourly drift watch · Rovo agent · 8 tools over Atlassian MCP</p>
+<div class="tags"><span class="tag">github.com/Etherstrings/landed-forge</span></div>`;
+F.textContent='Built on Atlassian Forge · Jira · Rovo · MCP';}
+</script></body></html>

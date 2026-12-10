@@ -43,7 +43,14 @@ export async function getRateChange(payload) {
         catalog: sandbox.CATALOG.map((c) => `${c.code} (${c.name})`),
       };
     }
-    return { ok: true, hasSpec: true, ticketSummary: issue.fields?.summary, ...svc.brief(c, await svc.latestLedger(issueKey)) };
+    return {
+      ok: true,
+      hasSpec: true,
+      ticketSummary: issue.fields?.summary,
+      // Always include the request text so an agent can check the declared spec against what was asked.
+      ticketText: adfToText(issue.fields?.description).slice(0, 3000),
+      ...svc.brief(c, await svc.latestLedger(issueKey)),
+    };
   } catch (e) {
     return fail(e);
   }

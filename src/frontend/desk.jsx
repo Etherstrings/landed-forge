@@ -150,15 +150,15 @@ function Desk() {
                 <DynamicTable
                   head={{
                     cells: [
-                      { key: 'issue', content: 'Ticket' },
-                      { key: 'summary', content: 'Request' },
-                      { key: 'change', content: 'Declared change' },
-                      { key: 'state', content: 'Landing' },
-                      { key: 'channels', content: 'Channels' },
-                      { key: 'jira', content: 'Jira status' },
-                      { key: 'tte', content: 'Time to effect' },
-                      { key: 'verified', content: 'Last verified' },
-                      { key: 'ev', content: '' },
+                      { key: 'issue', content: 'Ticket', width: 7 },
+                      { key: 'summary', content: 'Request', width: 20 },
+                      { key: 'change', content: 'Declared change', width: 22 },
+                      { key: 'state', content: 'Landing', width: 10 },
+                      { key: 'channels', content: 'Channels', width: 13 },
+                      { key: 'jira', content: 'Jira status', width: 7 },
+                      { key: 'tte', content: 'Time to effect', width: 6 },
+                      { key: 'verified', content: 'Last verified', width: 9 },
+                      { key: 'ev', content: '', width: 6 },
                     ],
                   }}
                   rows={rows}

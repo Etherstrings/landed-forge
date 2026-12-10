@@ -97,6 +97,9 @@ test('external-agent loop on RM-6: read, draft, apply via sandbox API, verify', 
   assert.equal(d.ok, true, JSON.stringify(d));
   const col = await L.checkCollisions({ issueKey: 'RM-6', context: ctx });
   assert.deepEqual(col.collisions, []);
+  const g2 = await L.getRateChange({ issueKey: 'RM-6', context: ctx });
+  assert.equal(g2.hasSpec, true);
+  assert.match(g2.ticketText, /SNOW26/, 'ticket text is returned even when a spec exists');
 
   const token = L.kvsFake.__secrets.get('sandbox:token') || (await call('sandbox:token')).token;
   const denied = await L.sandboxApi({ queryParameters: { op: ['apply'] }, headers: {}, body: '{}' });
