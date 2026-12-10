@@ -1,6 +1,6 @@
 # Landed — demo story, video storyboard, narration
 
-Target length **4:30** (hard limit under 5:00). Narration about 600 words at a calm 140 wpm. Recorded on the real Forge demo site, after **Landed settings → Create demo tickets** (project key `REV`). Ticket keys below assume an empty project; adjust if they differ.
+Final cut: `video/landed-demo.mp4` (3:49), recorded narration in `video/narration.json`. Original plan: target length **4:30** (hard limit under 5:00). Narration about 600 words at a calm 140 wpm. Recorded on the real Forge demo site, after **Landed settings → Create demo tickets** (project key `REV`). Ticket keys below assume an empty project; adjust if they differ.
 
 ## The three-minute story a judge should get
 
