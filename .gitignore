@@ -5,3 +5,4 @@ node_modules/
 dist/
 video/raw/
 docs/research/
+.devtools/
